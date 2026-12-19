@@ -87,7 +87,7 @@ export async function smoke(browser, base, output) {
   await resize(1440);
   await page.goto(base);
   const links = await page.$$eval('a[href*=".pdf"]', anchors => Array.from(new Set(anchors.map(a => a.href))));
-  assert.equal(links.length, 5, 'Expected the résumé and four project files');
+  assert.equal(links.length, 5, 'Expected the resume and four project files');
   for (const url of links) {
     const response = await fetch(url, { method:'HEAD' });
     assert.ok(response.ok && response.headers.get('content-type')?.includes('application/pdf'), url);

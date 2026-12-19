@@ -4,7 +4,7 @@ This static Astro portfolio uses Bay Light, Public Sans and the Apricot palette.
 
 ## Review the site
 
-Open `review/Melody-Shieh.html` after a build. The single file includes the contact page, font, portrait, résumé and four work samples. It works offline. LinkedIn and email still open their usual destinations.
+Open `review/Melody-Shieh.html` after a build. The single file includes the contact page, font, portrait, resume and four work samples. It works offline. LinkedIn and email still open their usual destinations.
 
 ## Development
 
@@ -15,11 +15,11 @@ npm ci
 npm run dev
 ```
 
-- Edit the career history, work samples, and quotes in `src/data/profile.ts`. The contact address follows the supplied résumé.
+- Edit the career history, work samples, and quotes in `src/data/profile.ts`. The contact address follows the supplied resume.
 - The opening section and navigation live in `src/components/Hero.astro`. The skyline and Salesforce Tower are drawn in `src/components/Bay.astro` and `src/components/Tower.astro`. Edit the day and night colors and bird movement in `src/styles/bay.css`.
 - The figures and bio live in `src/pages/index.astro`. Scrolling and the About link use the same tower zoom in `src/scripts/approach.ts`. Reduced motion skips the zoom and the day/night animation.
 - Edit the Apricot palette in `src/styles/base.css` and the Public Sans settings in `src/styles/typography.css`.
-- The résumé and project PDFs keep their original public paths under `public/assets/pdf/`. The responsive portrait files and social image are in `public/images/`.
+- The resume and project PDFs keep their original public paths under `public/assets/pdf/`. The responsive portrait files and social image are in `public/images/`.
 - Public Sans is served locally from Fontsource. License text is in `public/font-licenses.txt`.
 
 ## Build and release

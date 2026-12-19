@@ -5,7 +5,7 @@ export const resume = '/assets/pdf/Melody%20Shieh%20Resume.pdf';
 export const roles = [
   {
     company: 'Salesforce', title: 'Senior Manager, Sales Strategy & Operations', dates: '2019 – Present',
-    detail: 'Over my tenure, I have served as the operating partner to three executive vice presidents and four senior vice presidents, across multiple segments and verticals totaling more than $4 billion in scope. I run their forecast calls and business reviews, and I have led six annual planning cycles, advising on headcount, quotas, territories, and organizational design. In FY25, I helped two senior vice presidents and eleven regional vice presidents put a growth plan into practice. The business reached 99% of plan: $2.3 billion in AOV, up $168 million (8%) year over year. I also set the targets for a $1.3 billion Key Accounts pilot in the Americas, and I have managed ten analysts, five of whom were promoted.',
+    detail: 'Over my tenure, I served as the operating partner to three executive vice presidents and four senior vice presidents across multiple segments and verticals totaling more than $4 billion in scope. I led forecast calls, staff calls, prepared business reviews, and completed six annual planning cycles. I advised on headcount, quotas, territories, and organizational design.',
   },
   {
     company: 'Papa', title: 'Business Strategy & Operations Manager', dates: '2023',

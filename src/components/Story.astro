@@ -4,7 +4,7 @@ import Icon from './Icon.astro';
 ---
 <section class="shell section experience" id="experience" aria-labelledby="career-title">
   <div><h2 id="career-title">Experience</h2>
-  <a href={resume} class="text-link" download="Melody Shieh Resume.pdf">Download résumé <Icon name="download" size={16}/></a></div>
+  <a href={resume} class="text-link" download="Melody Shieh Resume.pdf">Download resume <Icon name="download" size={16}/></a></div>
   <div class="roles">
     {roles.map(role=>
       <details>
@@ -67,7 +67,7 @@ import Icon from './Icon.astro';
     <div class="bottom">
       <span>© {new Date().getFullYear()} Melody Shieh</span>
       <a href={linkedin}>LinkedIn <Icon name="arrow" size={15}/></a>
-      <a href={resume} target="_blank" rel="noopener">Résumé <Icon name="arrow" size={15}/></a>
+      <a href={resume} target="_blank" rel="noopener">Resume <Icon name="arrow" size={15}/></a>
       <a href="#home" aria-label="Back to top"><Icon name="up" size={20}/></a>
     </div>
   </div>
