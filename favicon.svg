@@ -1,5 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#482638"/>
-  <path fill="#ffd3bb" d="M32 4Q34 29 60 32Q34 34 32 60Q30 34 4 32Q30 29 32 4"/>
-  <circle cx="49" cy="15" r="5" fill="#e08d70"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1754 1754">
+  <title>Melody Shieh</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      path { fill: #fff0df }
+    }
+  </style>
+  <!-- Public Sans M at weight 740, matching the header wordmark. -->
+  <path fill="#3b2334" d="M109.75 1600V154H565.25L876.25 1155L1190.75 154H1644.25V1600H1330.25V506L995.75 1600H756.75L423 510V1600Z"/>
 </svg>
