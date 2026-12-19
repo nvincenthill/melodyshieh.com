@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import sharp from 'sharp';
 import { email, linkedin } from '../src/data/profile.ts';
 
 export async function smoke(browser, base, output) {
@@ -93,6 +94,7 @@ export async function smoke(browser, base, output) {
     assert.ok(response.ok && response.headers.get('content-type')?.includes('application/pdf'), url);
   }
   await checkPage('home','light');
+  assert.notEqual(await page.$eval('.panorama',el=>getComputedStyle(el).position),'sticky','Skip the zoom with reduced motion');
   await click('#night');
   assert.equal(await page.$eval('.bay-scene',el=>el.getAnimations({subtree:true}).length),0,'Respect reduced motion');
   assert.equal(await page.$eval('.bay-dusk',el=>getComputedStyle(el).opacity),'1');
@@ -185,9 +187,10 @@ async function checkBayMotion(page,base,output) {
         return parseFloat(style.transitionDuration) > 0 ? style.transitionProperty : 'none';
       };
       const properties = ['.bay-dusk','.bay-sun','.bay-moon'].map(transition);
-      const animations = document.getAnimations().filter(a=>scene.contains(a.effect.target));
-      animations.forEach(animation=>animation.pause());
-      await Promise.all(animations.map(animation=>animation.ready));
+      // Keep the page background and sky in sync while sampling the fade.
+      const all = document.getAnimations();
+      all.forEach(animation=>animation.pause());
+      await Promise.all(all.map(animation=>animation.ready));
       return {
         start, mode:document.documentElement.dataset.mode,
         reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -198,13 +201,27 @@ async function checkBayMotion(page,base,output) {
       start:mode === 'light' ? '0' : '1', mode:mode === 'light' ? 'dark' : 'light',
       reduced:false, properties:['opacity','transform','transform'],
     }, direction+' must animate from a rendered '+mode+' scene');
+    const skyTop = await page.$eval('.bay-scene',el=>Math.round(el.getBoundingClientRect().top));
+    const positions = [];
     for(const time of [0,320,540,720,1200]) {
-      await page.evaluate(async time=>{
-        const animations=document.querySelector('.bay-scene').getAnimations({subtree:true});
-        animations.forEach(a=>a.currentTime=time);
+      const inSync = await page.evaluate(async time=>{
+        document.getAnimations().forEach(a=>a.currentTime=time);
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+        return getComputedStyle(document.querySelector('.place')).color === getComputedStyle(document.querySelector('.role')).color;
       },time);
-      await page.screenshot({path:output+'/'+direction+'-'+time+'.jpg',quality:90});
+      assert.ok(inSync,'Location and role colors differ at '+direction+' '+time+'ms');
+      positions.push(await page.$$eval('.gull',birds=>birds.map(b=>b.getBoundingClientRect().top)));
+      const frame = await page.screenshot();
+      await sharp(frame).jpeg({quality:90}).toFile(output+'/'+direction+'-'+time+'.jpg');
+      const strip = await sharp(frame).extract({left:64,top:skyTop-2,width:1,height:5}).removeAlpha().raw().toBuffer();
+      assert.ok(strip.every((v,i)=>Math.abs(v-strip[i%3])<=4),'Hard edge above the bridge at '+direction+' '+time+'ms');
+    }
+    assert.equal(positions[0].length,3);
+    for (const [i, start] of positions[0].entries()) {
+      const end = positions.at(-1)[i];
+      const mid = positions[direction==='sunset'?1:3][i];
+      assert.ok(direction==='sunset' ? start < mid && mid < end : end < mid && mid < start,
+        'Gull '+i+' should move through the sky at '+direction);
     }
     await page.evaluate(()=>document.getAnimations().forEach(a=>a.finish()));
     const end = await page.$eval('.bay-dusk', el=>getComputedStyle(el).opacity);
@@ -256,5 +273,45 @@ async function checkBayMotion(page,base,output) {
     assert.ok(stats.stopped && stats.atNight && stats.backToDay);
     assert.equal(stats.requests,0);
     assert.equal(stats.shifts.length,0);
+    await checkApproach(page,width,output);
   }
+}
+
+async function checkApproach(page,width,output) {
+  if (width === 390) await page.goto(new URL('?mode=dark',page.url()).href);
+  const sample = async (progress) => page.evaluate(async progress=>{
+    await document.fonts.ready;
+    const scene = document.querySelector('.panorama');
+    const start = Math.max(0,scene.offsetHeight-innerHeight);
+    const end = document.querySelector('#aboutme').offsetTop;
+    scrollTo({top:progress ? start+(end-start)*progress : 0,behavior:'instant'});
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    const view = document.querySelector('#bay-view').getCTM();
+    return {
+      zoom:view.a,
+      reveal:Number(getComputedStyle(document.querySelector('.about')).opacity),
+      overflow:document.documentElement.scrollWidth > innerWidth+1,
+    };
+  },progress);
+  const initial = await sample(0);
+  const tower = await sample(.35);
+  assert.ok(tower.zoom > initial.zoom * 2 && !tower.overflow);
+  await page.screenshot({path:output+'/tower-'+width+'.jpg',quality:92});
+  const pane = await sample(.68);
+  assert.ok(pane.zoom > tower.zoom && !pane.overflow);
+  await page.screenshot({path:output+'/window-'+width+'.jpg',quality:92});
+  const reveal = await sample(.85);
+  assert.ok(reveal.reveal > 0 && reveal.reveal < 1 && !reveal.overflow);
+  await page.screenshot({path:output+'/reveal-'+width+'.jpg',quality:92});
+  assert.deepEqual(await sample(.35),tower,'Reversing the scroll should retrace the same path');
+  assert.deepEqual(await sample(0),initial);
+  if (width === 390) await page.click('#menu');
+  await page.click('nav a[href="#aboutme"]');
+  await page.waitForSelector('.panorama.closing');
+  await page.waitForFunction(()=>location.hash==='#aboutme' && document.activeElement.id==='aboutme');
+  assert.ok(await page.$eval('#aboutme',el=>Math.abs(el.getBoundingClientRect().top)<2));
+  await page.keyboard.down('Shift');
+  await page.keyboard.press('Tab');
+  await page.keyboard.up('Shift');
+  await page.waitForFunction(()=>scrollY===0 && document.activeElement.closest('.panorama'));
 }

@@ -1,0 +1,56 @@
+---
+// The camera looks straight through the center bay of glass at (0, 0).
+const silhouette = 'M-217 1110Q-212-128-145-606C-138-657 138-657 145-606Q212-128 217 1110Z';
+const floors = Array.from({length: 38}, (_, i) => (i-12)*42);
+// Every floor follows y = 12(x/220)². Take the part of that same curve
+// between the two mullions, leaving 16 units of glass above and below.
+function pane(left:number, right:number, floor:number) {
+  const y = floor * 42;
+  const bend = 12 / 220 ** 2;
+  const mid = (left + right) / 2;
+  const a = y + bend * left ** 2;
+  const b = y + bend * right ** 2;
+  const control = y + bend * left * right;
+  return `M${left} ${a-16}Q${mid} ${control-16} ${right} ${b-16}v32Q${mid} ${control+16} ${left} ${a+16}Z`;
+}
+const center = (floor:number) => pane(-30.5,30.5,floor);
+const lights = [
+  pane(-86,-33.5,-9), pane(33.5,89,-7), center(-6), pane(-93,-33.5,-4),
+  center(-3), pane(-139,-100,-2), pane(33.5,96,-1), center(0),
+  pane(-99,-33.5,2), center(3), pane(33.5,102,4), pane(-151,-107,5), pane(-104,-33.5,7),
+];
+---
+<linearGradient id="tower-glass">
+  <stop stop-color="#240e25" stop-opacity=".48"/>
+  <stop offset=".15" stop-color="#431e37" stop-opacity=".32"/>
+  <stop offset=".45" stop-color="#fff1d9" stop-opacity=".06"/>
+  <stop offset=".7" stop-color="#ffebc5" stop-opacity=".38"/>
+  <stop offset=".91" stop-color="#ffdda4" stop-opacity=".72"/>
+  <stop offset="1" stop-color="#fff2d4" stop-opacity=".15"/>
+</linearGradient>
+<linearGradient id="tower-glint" x2=".3" y2="1">
+  <stop stop-color="#ffdcaa" stop-opacity=".04"/>
+  <stop offset=".56" stop-color="#fff3d4" stop-opacity=".44"/>
+  <stop offset="1" stop-color="#fff2df" stop-opacity="0"/>
+</linearGradient>
+<clipPath id="tower-outline"><path d={silhouette}/></clipPath>
+<g id="bay-tower">
+  <g transform="scale(.1)" clip-path="url(#tower-outline)">
+    <path fill="var(--glass)" d={silhouette}/>
+    <path fill="url(#tower-glass)" d={silhouette}/>
+    <!-- Sky reflected in the curved face and the slats of the illuminated crown. -->
+    <path fill="url(#tower-glint)" d="M-218 88L89-641H183L-214 452ZM-187 541L174-345L199-133L-197 713Z"/>
+    <path fill="var(--crown)" d="M-160-660H160V-534Q0-558-160-534Z"/>
+    <path fill="none" stroke="var(--glass)" stroke-width="7" opacity=".65"
+      d={Array.from({length:5},(_,i)=>`M-160 ${-621+i*18}q160-24 320 0`).join('')}/>
+    <!-- The target is a pane in the same grid, with no separate frame. -->
+    <path fill="var(--lamps)" opacity=".72" d={lights.join('')}/>
+    <path id="tower-window" d={center(0)} fill="var(--bg)" opacity="0"/>
+    <g fill="none" stroke="#472638">
+      <path stroke-width="3" opacity=".36" d="M-122-528Q-168 251-168 1070M122-528Q168 251 168 1070M-84-528Q-112 251-112 1070M84-528Q112 251 112 1070M-32-528V1070M32-528V1070"/>
+      <path stroke-width="9" opacity=".55" d={floors.map(y=>`M-220 ${y-8.5}q220-24 440 0`).join('')}/>
+    </g>
+    <path stroke="var(--crown)" stroke-width="3" opacity=".65" fill="none"
+      d={floors.map(y=>`M-220 ${y-12.5}q220-24 440 0`).join('')}/>
+  </g>
+</g>

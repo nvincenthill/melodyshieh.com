@@ -10,14 +10,37 @@ import '../styles/bay.css';
   title="Melody Shieh — Sales Strategy & Operations"
   description="Melody Shieh is a Senior Manager in Sales Strategy & Operations at Salesforce in the San Francisco Bay Area. Explore her work, experience, and recommendations."
 >
-  <Hero />
-  <section class="impact" aria-label="Sales strategy in numbers">
-    <dl class="shell">
-      <div><dt>AOV across sales segments</dt><dd>$4B+</dd></div>
-      <div><dt>EVPs and SVPs advised</dt><dd>7</dd></div>
-      <div><dt>Annual planning cycles led</dt><dd>6</dd></div>
-      <div><dt>Analysts managed</dt><dd>10</dd></div>
-    </dl>
-  </section>
+  <div id="home" class="approach">
+    <div class="panorama">
+      <Hero />
+      <section class="impact" aria-label="Sales strategy in numbers">
+        <dl class="shell">
+          <div><dt>AOV across sales segments</dt><dd>$4B+</dd></div>
+          <div><dt>EVPs and SVPs advised</dt><dd>7</dd></div>
+          <div><dt>Annual planning cycles led</dt><dd>6</dd></div>
+          <div><dt>Analysts managed</dt><dd>10</dd></div>
+        </dl>
+      </section>
+    </div>
+    <section id="aboutme" tabindex="-1" aria-labelledby="about-title">
+      <div class="shell section about">
+        <h2 id="about-title">About me</h2>
+        <picture class="about-photo">
+          <source media="(max-width: 760px)" srcset={[420,660,860,1100].map(w=>`/images/melody-wide-${w}.avif ${w}w`).join(', ')} sizes="88vw" />
+          <img alt="Melody Shieh among cholla cacti at sunset" width="1100" height="1467" fetchpriority="high" decoding="async"
+            src="/images/melody-600.avif" srcset={[420,480,600,660,860,1100].map(w=>`/images/melody-${w}.avif ${w}w`).join(', ')}
+            sizes="(max-width: 760px) 88vw, (max-width: 1000px) 32vw, (max-width: 1476px) 30vw, 446px" />
+        </picture>
+        <div class="bio">
+          <p>Strategic GTM and Operations leader with experience driving revenue growth, scaling go-to-market teams, and translating business strategy into operational execution.</p>
+          <p>Trusted partner to executive leadership, with expertise in revenue planning, sales productivity, forecasting, organizational design, and cross-functional transformation. Proven ability to build scalable operating models, lead high-impact initiatives, and deliver measurable business outcomes in dynamic technology environments.</p>
+          <p>Thoughtful team leader and coach who prioritizes her team’s success.</p>
+        </div>
+      </div>
+    </section>
+  </div>
   <Story />
 </Site>
+<script>
+  import '../scripts/approach';
+</script>

@@ -1,5 +1,5 @@
 .section {display:grid;grid-template-columns:38% 1fr;padding:var(--space) 0;gap:4%}
-.section+.section {border-top:1px solid var(--rule)}
+.experience {border-top:1px solid var(--rule)}
 h2 {font-size:clamp(3.1rem,5.2vw,5.1rem);margin-top:18px}
 .bio,.roles details p,.slides details p,.project p {color:var(--muted);font-size:clamp(1rem,1.23vw,1.14rem);line-height:1.68;text-wrap:pretty}
 .bio p+p,.slides details p+p {margin-top:1em}

@@ -1,6 +1,7 @@
 /* Bay Light — open sky, warm steel and reflected light. */
 .bay-day,.bay-night {
   --haze:color-mix(in srgb,var(--stamp) 46%,var(--bg));
+  --glass:#c66d60;--crown:#ffe4b8;
   --sunset:#ffdfb8;--rim:#ff9f65;--rust:#e7502c;--steel:#9e3027;
   --foam:#fff4cf;
   --mist:color-mix(in srgb,var(--stamp) 78%,#ffc28d);
@@ -14,11 +15,11 @@
     .hero {grid-template-areas:"intro statement" "place statement" "view view";grid-template-columns:61% 39%;padding-top:clamp(42px,5.4vw,90px)}
     h1 {--title-size:min(8.25vw,122px);margin-left:-.04em;line-height:1}
     .role {margin-top:22px}
-    .place {display:block;margin-top:4px;align-self:start;font-size:clamp(1rem,1.32vw,1.26rem);color:var(--muted)}
+    .place {display:block;margin-top:4px;align-self:start;font-size:clamp(1rem,1.32vw,1.26rem)}
     .statement {justify-self:end}
     .links {margin-top:18px}
   }
-  .bay-scene {--sky-edge:var(--bg);display:block;grid-area:view;width:100vw;position:relative;left:50%;transform:translateX(-50%);margin-top:12px;height:max(290px,29.375vw)}
+  .bay-scene {--city-x:277px;display:block;grid-area:view;width:100vw;position:relative;left:50%;transform:translateX(-50%);margin-top:12px;height:max(290px,29.375vw)}
   .impact {background:var(--ink);color:var(--bg)}
   .impact dd {color:inherit}
   .focus .shell {display:block}
@@ -26,6 +27,7 @@
   .focus h2 {letter-spacing:calc(var(--tracking)*.78);max-width:20ch;font-size:clamp(2.5rem,6.6vw,6.25rem)}
 }
 .bay-night {
+  --glass:#512638;--crown:#ffca88;
   --shadow:color-mix(in srgb,var(--bg) 72%,#000);
   --deep:color-mix(in srgb,var(--bg) 74%,var(--stamp));
   --sunset:var(--stamp);--rim:#fa9c69;--rust:#d34830;--steel:#762529;
@@ -37,16 +39,34 @@
 }
 [data-layout=panorama][data-mode=dark] .impact {background:color-mix(in srgb,var(--bg) 72%,#000);color:var(--ink)}
 
-/* The night sky covers the day sky. Only the discs move, in viewBox units.
-   Separate delays let the outgoing disc clear the ridge before the other rises. */
-.bay-dusk,.bay-stars,.bay-reflection {opacity:0}
+/* Keep the city and gulls inside the cropped view on narrow screens. */
+.bay-city {transform:translateX(var(--city-x))}
+@media(max-width:760px) {
+  [data-layout=panorama] .bay-scene {--city-x:560px}
+  .flock {transform:translate(180px,-42px)}
+  .lone {transform:translate(-132px,-14px)}
+}
+
+/* Each gull banks toward the ridge, which hides it as the moon rises. */
+.gull {transform-box:fill-box;transform-origin:center;--drift:87px;--tilt:21deg;--lag:0ms}
+.gull+.gull {--drift:63px;--tilt:13deg;--lag:70ms}
+.lone .gull {--drift:-97px;--tilt:-32deg;--lag:125ms}
+[data-mode=dark] .gull {transform:translate(var(--drift),255px) rotate(var(--tilt)) scale(.58)}
+
+/* Separate delays let one disc clear the ridge before the other rises. */
+.bay-dusk,.bay-stars,.bay-reflection,[data-mode=dark] .bay-dawn {opacity:0}
 .bay-moon {transform:translate(-42px,225px)}
 [data-mode=dark] .bay-sun {transform:translate(42px,200px)}
 [data-mode=dark] .bay-moon {transform:none}
 [data-mode=dark] :is(.bay-dusk,.bay-stars) {opacity:1}
 [data-mode=dark] .bay-reflection {opacity:.72}
 @media(prefers-reduced-motion:no-preference) {
-  .bay-dusk {transition:opacity 1200ms cubic-bezier(.45,0,.4,1)}
+  html {--twilight:1200ms cubic-bezier(.45,0,.4,1)}
+  html {transition:background-color var(--twilight),color 220ms ease 405ms}
+  .impact {transition:background-color var(--twilight),color 1200ms ease}
+  .bay-dawn,.bay-dusk {transition:opacity var(--twilight)}
+  .gull {transition:transform 620ms cubic-bezier(.16,.63,.24,1) calc(445ms + var(--lag))}
+  [data-mode=dark] .gull {transition:transform 535ms cubic-bezier(.42,.05,.73,.56) var(--lag)}
   .bay-moon,[data-mode=dark] .bay-sun {transition:transform 540ms cubic-bezier(.44,0,.8,.54)}
   .bay-sun,[data-mode=dark] .bay-moon {transition:transform 650ms cubic-bezier(.21,.65,.3,1) 550ms}
   .bay-stars,.bay-reflection {transition:opacity 370ms ease-out}
@@ -68,4 +88,31 @@
 .work h2 {margin-top:0}
 @media(max-width:370px) {
   [data-layout=panorama] .cover:not(.is-contact) .bay-scene {height:59vw}
+}
+
+/* Pin the panorama only after the figures have scrolled into view. The
+   normal document order also works without scripts, motion or a screen. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  [data-js] .approach:not(:has(.is-contact)) {
+    .panorama {
+      position:sticky;top:var(--pin,0);min-height:100dvh;overflow:clip;
+      display:flex;flex-direction:column;
+    }
+    .cover {flex:1 auto;display:flex;flex-direction:column;overflow:visible}
+    .hero {margin-top:auto}
+    .impact {flex:1 auto;display:grid;align-items:center}
+    .closing .bay-scene {overflow:visible;z-index:1;pointer-events:none}
+    .closing :is(header,.intro,.statement,.place) {
+      position:relative;z-index:2;opacity:var(--titles);translate:0 calc((var(--titles) - 1)*52px)
+    }
+    .closing.cleared :is(header,.hero) {pointer-events:none}
+    .closing .impact dl {opacity:var(--figures)}
+    .arrived {opacity:0;pointer-events:none}
+    #aboutme {
+      position:relative;margin-top:clamp(340px,55svh,840px);scroll-margin-top:-1rem;
+      min-height:100dvh;display:grid;align-items:center;pointer-events:none;
+    }
+    .closing + #aboutme .about {opacity:0}
+    .arrived + #aboutme {pointer-events:auto}
+  }
 }

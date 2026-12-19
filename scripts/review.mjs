@@ -56,13 +56,13 @@ export async function review(browser) {
       document.title = onContact ? 'Contact Melody Shieh' : homeTitle;
       contactLink.href = onContact ? '#home' : '#contact-me';
       contactLink.innerHTML = onContact ? 'Back home' : linkContent;
-      for (const section of document.querySelectorAll('main > :not(.cover)')) section.hidden = onContact;
+      for (const section of document.querySelectorAll('main > :not(.approach), .impact, #aboutme')) section.hidden = onContact;
       document.querySelector('.skip').href = onContact ? '#contact-me' : '#aboutme';
       if (onContact) window.scrollTo(0,0);
       else if (location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
     }
     addEventListener('hashchange',showPage);
-    showPage();
+    document.addEventListener('DOMContentLoaded',showPage);
   </script>`;
   const licenses = await readFile('dist/font-licenses.txt','utf8');
   html = html.replace('</body>', () => inline+'<!--\n'+licenses+'\n--></body>');

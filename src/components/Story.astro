@@ -2,20 +2,6 @@
 import { roles, projects, recommendations, linkedin, email, resume } from '../data/profile';
 import Icon from './Icon.astro';
 ---
-<section class="shell section about" id="aboutme" aria-labelledby="about-title">
-  <h2 id="about-title">About me</h2>
-  <picture class="about-photo">
-    <source media="(max-width: 760px)" srcset={[420,660,860,1100].map(w=>`/images/melody-wide-${w}.avif ${w}w`).join(', ')} sizes="88vw" />
-    <img alt="Melody Shieh among cholla cacti at sunset" width="1100" height="1467" fetchpriority="high" decoding="async"
-      src="/images/melody-600.avif" srcset={[420,480,600,660,860,1100].map(w=>`/images/melody-${w}.avif ${w}w`).join(', ')}
-      sizes="(max-width: 760px) 88vw, (max-width: 1000px) 32vw, (max-width: 1476px) 30vw, 446px" />
-  </picture>
-  <div class="bio">
-    <p>Strategic GTM and Operations leader with experience driving revenue growth, scaling go-to-market teams, and translating business strategy into operational execution.</p>
-    <p>Trusted partner to executive leadership, with expertise in revenue planning, sales productivity, forecasting, organizational design, and cross-functional transformation. Proven ability to build scalable operating models, lead high-impact initiatives, and deliver measurable business outcomes in dynamic technology environments.</p>
-    <p>Thoughtful team leader and coach who prioritizes her team’s success.</p>
-  </div>
-</section>
 <section class="shell section experience" id="experience" aria-labelledby="career-title">
   <div><h2 id="career-title">Experience</h2>
   <a href={resume} class="text-link" download="Melody Shieh Resume.pdf">Download résumé <Icon name="download" size={16}/></a></div>

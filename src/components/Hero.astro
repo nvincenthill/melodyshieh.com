@@ -4,7 +4,7 @@ import Bay from './Bay.astro';
 import { linkedin, resume } from '../data/profile';
 const home = Astro.url.pathname === '/' ? '' : '/';
 ---
-<div class:list={["cover", { "is-contact": home }]} id="home">
+<div class:list={["cover", { "is-contact": home }]} id={home ? 'home' : undefined}>
   <header class="shell">
     <a class="brand" href={home + '#home'} aria-label="MS — Melody Shieh home">
       <span>MS</span>
