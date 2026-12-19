@@ -19,15 +19,27 @@ export async function smoke(browser, base, output) {
     assert.equal(await page.$eval('#night',el=>el.getAttribute('aria-pressed')),String(mode==='dark'));
     for (const width of [320,390,760,768,860,1024,1440]) {
       await resize(width);
+      // Resizing across a <picture> breakpoint cancels the previous source's
+      // decode. Load at the final viewport so we always check the selected file.
+      await page.reload({waitUntil:'load'});
+      assert.equal((await state()).mode, mode);
       const issues = await page.evaluate(async isContact => {
         await document.fonts.ready;
-        await Promise.all([...document.images].map(img=>img.decode()));
+        for (const image of document.images) {
+          try {
+            await image.decode();
+          } catch (error) {
+            throw new Error(`Cannot decode ${image.currentSrc || image.src} at ${innerWidth}px: ${error.message}`);
+          }
+        }
         const rect = selector => document.querySelector(selector).getBoundingClientRect();
         const issues = [];
         if (document.documentElement.scrollWidth > innerWidth + 1) issues.push('horizontal scrolling');
         const targets = ['.intro','h1 em','.header-actions','#night','.contact'];
         if (isContact) targets.push('address a','address a:last-child','.portrait img');
         else {
+          const photoUrl = document.querySelector('.about-photo img').currentSrc;
+          if (photoUrl.includes('melody-wide-') !== (innerWidth <= 760)) issues.push('wrong About portrait');
           targets.push('.links','.primary','.project','footer h2 a','.bay-scene','#about-title','.about-photo','.bio');
           const heading=rect('#about-title'), photo=rect('.about-photo'), bio=rect('.bio');
           if(innerWidth>760) {
@@ -61,10 +73,7 @@ export async function smoke(browser, base, output) {
       if (route==='home' && [390,760,768,1440].includes(width)) {
         const clip=await page.$eval('#aboutme',async el=>{
           el.scrollIntoView({behavior:'instant'});
-          // After a resize, wait for the responsive image candidate to be painted.
-          await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-          const image=el.querySelector('img');
-          await image.decode();
+          // Allow the decoded portrait to be painted before capturing the section.
           await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
           const rect=el.getBoundingClientRect();
           return {x:0,y:rect.top+scrollY,width:innerWidth,height:rect.height};
