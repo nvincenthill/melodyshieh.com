@@ -159,18 +159,38 @@ export async function smoke(browser, base, output) {
 // Exercise the real switch under normal motion, then measure an uninterrupted
 // transition. Frame rates are reported, not asserted on a shared test machine.
 async function checkBayMotion(page,base,output) {
-  await page.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'no-preference'}]);
+  await page.emulateMediaFeatures([
+    {name:'prefers-color-scheme',value:'light'},
+    {name:'prefers-reduced-motion',value:'no-preference'},
+  ]);
   await page.setViewport({width:1440,height:900});
-  await page.goto(base+'?mode=light');
-  await page.evaluate(()=>document.fonts.ready);
   for (const direction of ['sunset','sunrise']) {
-    const properties = await page.evaluate(()=>{
-      document.querySelector('#night').click();
-      const animations = document.querySelector('.bay-scene').getAnimations({subtree:true});
+    const mode = direction === 'sunset' ? 'light' : 'dark';
+    await page.goto(base+'?mode='+mode);
+    const result = await page.evaluate(async()=>{
+      const scene = document.querySelector('.bay-scene');
+      const toggle = document.querySelector('#night');
+      const frame = () => new Promise(resolve=>requestAnimationFrame(resolve));
+      // Chrome needs a painted starting style before a change can transition.
+      await document.fonts.ready;
+      await frame();
+      const start = getComputedStyle(scene.querySelector('.bay-dusk')).opacity;
+      await frame();
+      toggle.click();
+      await frame();
+      const animations = scene.getAnimations({subtree:true});
       animations.forEach(animation=>animation.pause());
-      return [...new Set(animations.map(a=>a.transitionProperty))].sort();
+      await Promise.all(animations.map(animation=>animation.ready));
+      return {
+        start, mode:document.documentElement.dataset.mode,
+        reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
+        properties:[...new Set(animations.map(a=>a.transitionProperty))].sort(),
+      };
     });
-    assert.deepEqual(properties,['opacity','transform']);
+    assert.deepEqual(result, {
+      start:mode === 'light' ? '0' : '1', mode:mode === 'light' ? 'dark' : 'light',
+      reduced:false, properties:['opacity','transform'],
+    }, direction+' must animate from a rendered '+mode+' scene');
     for(const time of [0,320,540,720,1200]) {
       await page.evaluate(async time=>{
         const animations=document.querySelector('.bay-scene').getAnimations({subtree:true});
