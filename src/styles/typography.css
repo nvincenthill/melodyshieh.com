@@ -1,0 +1,6 @@
+@font-face{font-family:'Public Sans';src:url('@fontsource-variable/public-sans/files/public-sans-latin-wght-normal.woff2') format('woff2');font-weight:100 900;font-display:swap}
+
+:root {
+  --display:'Public Sans',Arial,sans-serif; --body:var(--display);
+  --weight:780; --tracking:-0.055em; --title-scale:1; --stretch:100%;
+}

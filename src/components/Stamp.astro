@@ -1,0 +1,16 @@
+<svg class="stamp" viewBox="0 0 140 140" fill="none" aria-hidden="true">
+  <defs>
+    <path id="top-arc" d="M20 70a50 50 0 1 1 100 0"/>
+    <path id="bottom-arc" d="M12 70a58 58 0 0 0 116 0"/>
+  </defs>
+  <circle cx="70" cy="70" r="69" fill="var(--stamp)"/>
+  <g fill="currentColor" text-anchor="middle" font-size="11.2" font-weight="650" letter-spacing="2.6">
+    <text><textPath href="#top-arc" startOffset="50%">SAN FRANCISCO</textPath></text>
+    <text><textPath href="#bottom-arc" startOffset="50%">BAY AREA, CA</textPath></text>
+    <path d="m16 65 1.6 5L22 72l-4.4 1.5L16 79l-1.5-5.5L10 72l4.5-2zm108 0 1.6 5 4.4 2-4.4 1.5L124 79l-1.5-5.5L118 72l4.5-2z"/>
+  </g>
+  <g stroke="currentColor" stroke-width="1.55" stroke-linecap="round">
+    <path d="M52 77a18 18 0 0 1 36 0M33 77h74M40 83q6-3 15 0t15 0 15 0 15 0M48 90q6-3 14 0t15 0 15 0M58 97q5-3 12 0t12 0"/>
+    {Array.from({length:15},(_,i)=><path d={`M70 54V${i%2===0?46:39}`} transform={`rotate(${(i-7)*11} 70 77)`}/>)}
+  </g>
+</svg>

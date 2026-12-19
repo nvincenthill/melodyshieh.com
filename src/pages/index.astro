@@ -1,0 +1,23 @@
+---
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
+import '../styles/story.css';
+import '../styles/details.css';
+import '../styles/bay.css';
+---
+<Site
+  title="Melody Shieh — Sales Strategy & Operations"
+  description="Melody Shieh is a Senior Manager in Sales Strategy & Operations at Salesforce in the San Francisco Bay Area. Explore her work, experience, and recommendations."
+>
+  <Hero />
+  <section class="impact" aria-label="Sales strategy in numbers">
+    <dl class="shell">
+      <div><dt>AOV across sales segments</dt><dd>$4B+</dd></div>
+      <div><dt>EVPs and SVPs advised</dt><dd>7</dd></div>
+      <div><dt>Annual planning cycles led</dt><dd>6</dd></div>
+      <div><dt>Analysts managed</dt><dd>10</dd></div>
+    </dl>
+  </section>
+  <Story />
+</Site>

@@ -1,0 +1,116 @@
+.section {display:grid;grid-template-columns:38% 1fr;padding:var(--space) 0;gap:4%}
+.section+.section {border-top:1px solid var(--rule)}
+h2 {font-size:clamp(3.1rem,5.2vw,5.1rem);margin-top:18px}
+.bio,.roles details p,.slides details p,.project p {color:var(--muted);font-size:clamp(1rem,1.23vw,1.14rem);line-height:1.68;text-wrap:pretty}
+.bio p+p,.slides details p+p {margin-top:1em}
+.bio p:first-child {font-size:clamp(1.22rem,1.78vw,1.65rem);font-weight:490;color:var(--ink);line-height:1.4;letter-spacing:-.022em}
+.text-link,.slides summary,.bottom a,.project-label,.project-label span+span,footer h2 a {display:inline-flex;align-items:center;gap:9px}
+.text-link,.slides summary {font-size:.96rem;color:var(--accent);font-weight:620;margin-top:20px;padding-block:7px}
+.roles details {border-bottom:1px solid var(--rule)}
+.roles summary {display:grid;grid-template-columns:1fr auto 24px;align-items:center;gap:24px;padding:25px 0}
+.roles details:first-child summary {padding-top:8px}
+.roles summary b {display:block;font-size:1.4rem;font-weight:600;letter-spacing:-.035em}
+.roles summary span span,.dates,.slides figcaption span {font-size:.96rem;color:var(--muted)}
+.roles summary:hover b,.roles summary .plus,.slides figcaption b {color:var(--accent)}
+.roles details[open] .plus {transform:rotate(45deg)}
+.roles details p {max-width:60ch;margin:0 0 28px}
+.work,footer {background:var(--surface);padding-block:var(--space)}
+.projects {display:grid;grid-template-columns:repeat(2,1fr);margin-top:52px;gap:0 6%}
+.project {border-top:1px solid var(--rule);padding:25px 0 36px}
+.project-label {color:var(--accent);width:100%;justify-content:space-between;font-size:.82rem;font-weight:630}
+.project-label span+span {gap:4px}
+.project h3 {font-size:clamp(2.05rem,3vw,3rem);margin:26px 0 14px}
+.project p {max-width:48ch}
+.project:hover {border-color:var(--accent)}
+.project:hover h3,footer h2 a:hover {color:var(--accent)}
+.project:hover .arrow {transform:translate(3px,-3px)}
+.quote-nav:not([hidden]) {display:flex;align-items:center;gap:17px;margin-top:30px}
+.quote-nav button {display:grid;place-items:center;border-radius:var(--radius);width:46px;height:46px;border:1px solid var(--rule)}
+.quote-nav button:hover {color:var(--bg);background:var(--ink)}
+.position {font-size:.92rem;font-variant-numeric:tabular-nums}
+.slides blockquote {font-family:var(--display);font-weight:var(--weight);font-size:clamp(2rem,3vw,2.9rem);line-height:1.2;letter-spacing:-.018em;text-wrap:pretty}
+.slides figcaption {display:grid;margin-top:25px}
+.slides figcaption b {font-size:1.08rem}
+.slides summary {margin-top:11px;font-size:.89rem;color:var(--ink)}
+.slides summary:hover {text-decoration:underline;text-underline-offset:4px}
+.slides .collapse,.slides details[open] .expand,.slides figure:has(details[open]) blockquote {display:none}
+.slides details[open] .collapse {display:inline}
+.slides figure:has(details[open]) figcaption {margin-top:0}
+.slides details[open] .down {transform:rotate(180deg)}
+.slides details .attribution {font-weight:550;font-size:.9rem;margin-top:10px}
+footer {padding-bottom:30px}
+footer h2 {margin-bottom:8vw;font-size:clamp(2rem,7vw,6.4rem);overflow-wrap:anywhere}
+footer h2 a {gap:.28em}
+footer h2 .icon {width:.65em;height:.65em;stroke-width:1.2}
+.bottom {display:flex;align-items:center;gap:30px;padding-top:22px;border-top:1px solid var(--rule);font-size:.92rem}
+.bottom span {margin-right:auto}
+.bottom a {padding-block:6px;gap:5px}
+#contact .bottom a:last-child {padding:10px}
+@media (max-width:1000px){
+  .section {grid-template-columns:35% 1fr}
+  .roles summary {gap:12px}
+}
+@media(max-width:760px){
+  .section {display:flex;flex-direction:column;gap:30px}
+  h2 {font-size:2.85rem;margin-top:13px}
+  .text-link {margin-top:12px}
+  .roles summary {position:relative;gap:8px;grid-template-columns:1fr auto;padding:20px 0}
+  .roles summary b {font-size:1.23rem}
+  .roles summary span span {font-size:.89rem;display:block}
+  .roles summary .dates {grid-area:2/1;font-size:.82rem}
+  .roles .plus {grid-area:1/2/3}
+  .projects {grid-template-columns:1fr;margin-top:32px}
+  .project {padding:20px 0 30px}
+  .project h3 {margin-top:18px}
+  .project-label {font-size:.76rem}
+  .quotes {min-height:580px}
+  .quote-nav:not([hidden]) {margin-top:19px}
+  .slides blockquote {font-size:1.82rem}
+  footer h2 {margin-bottom:55px;font-size:8.9vw}
+  .bottom {flex-wrap:wrap;gap:10px 20px;font-size:.85rem}
+  .bottom a:last-child {margin-left:auto}
+  .bottom span {width:100%}
+}
+.focus {padding-block:var(--space);background:var(--surface)}
+.focus .shell {display:grid;grid-template-columns:1.4fr 1fr;gap:9%;align-items:center}
+.focus h2 {margin:0;font-size:clamp(2.6rem,4.25vw,4.7rem);line-height:1.08}
+.focus strong {font-weight:inherit;color:var(--accent)}
+.focus p {font-size:clamp(1.08rem,1.5vw,1.42rem);text-wrap:pretty;letter-spacing:-.016em}
+.leadership {background:var(--ink);color:var(--bg)}
+.slides blockquote {font-stretch:var(--stretch);letter-spacing:calc(var(--tracking) * .65)}
+footer {background:var(--bg)}
+footer h2 {font-size:clamp(1.6rem,6.75vw,6.25rem)}
+@media(max-width:760px) {
+  .focus .shell {display:flex;flex-direction:column;gap:22px;align-items:start}
+  .focus h2 {font-size:2.35rem}
+  .focus p {margin:0}
+  .project-label {flex-wrap:wrap;gap:8px}
+  footer h2 {font-size:7.4vw}
+}
+/* Keep long titles, names and work labels within their columns at larger text sizes. */
+.section > *, .focus .shell > *, .project > *, .roles summary > * {min-width:0;overflow-wrap:anywhere}
+@media(max-width:1000px) {
+  .section h2 {font-size:min(2.55rem,5.4vw)}
+}
+@media(max-width:760px) {
+  .section h2, .focus h2, .work h2 {font-size:min(2.4rem,10vw)}
+  .project h3 {font-size:min(1.8rem,8vw)}
+  .section .slides blockquote {font-size:min(1.8rem,7.5vw)}
+  .focus .shell > *, .section > *, .project, .slides figure {max-width:100%}
+  .projects {grid-template-columns:minmax(0,1fr)}
+  .roles summary {grid-template-columns:minmax(0,1fr) auto}
+  .bottom {overflow-wrap:anywhere}
+}
+
+/* The portrait spans the heading and bio, echoing the curve of the setting sun. */
+.about {grid-template-columns:36% 1fr;gap:clamp(23px,2vw,32px) 8%;align-items:center}
+.about h2 {align-self:end;margin:0}
+.about-photo {grid-area:1/1/3/2;width:100%;aspect-ratio:7/8;overflow:hidden;border-radius:50% 50% 20px 20px / 44% 44% 20px 20px;background:var(--surface)}
+.about-photo img {width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+.bio {align-self:start;max-width:63ch}
+@media(max-width:760px) {
+  .about {align-items:start;gap:24px;padding-block:52px}
+  .about h2 {align-self:start}
+  .about-photo {aspect-ratio:1.45;max-height:345px;border-radius:18px}
+  .about-photo img {object-position:50% 45%}
+}

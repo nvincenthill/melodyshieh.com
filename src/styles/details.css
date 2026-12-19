@@ -1,0 +1,14 @@
+.impact {padding-block:clamp(35px,4.4vw,80px);background:var(--surface)}
+.impact dl {display:grid;grid-template-columns:repeat(4,1fr);margin-block:0;gap:22px}
+.impact dl div {display:flex;flex-direction:column-reverse;justify-content:end;gap:12px;text-align:center}
+.impact dd {margin:0;font:var(--weight) clamp(2.65rem,4.3vw,4.6rem)/1 var(--display);font-stretch:var(--stretch);letter-spacing:var(--tracking);color:var(--accent)}
+.impact dt {font-weight:510;line-height:1.35;font-size:clamp(.92rem,1.2vw,1.13rem)}
+@media(max-width:760px) {
+  .impact dl {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}
+  .impact dl div {overflow-wrap:anywhere}
+  .impact dt {font-size:.83rem}
+  .impact dd {font-size:min(2.4rem,12vw)}
+}
+@media(max-width:374px) {
+  .impact dt {font-size:min(.83rem,5vw)}
+}

@@ -1,0 +1,27 @@
+---
+const paths = {
+  arrow: 'M5 19 19 5M5.5 5H19v13.5',
+  email: 'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm-1 2 9 6 9-6',
+  next: 'M4 12h16m-7-7 7 7-7 7',
+  back: 'M20 12H4m7 7-7-7 7-7',
+  up: 'M12 20V4m-7 7 7-7 7 7',
+  down: 'm6 9 6 6 6-6',
+  fold: 'm6 15 6-6 6 6',
+  plus: 'M5 12h14M12 5v14',
+  close: 'M5 5l14 14M19 5 5 19',
+  menu: 'M3 7h18M3 16h18',
+  grid: 'M3 4h18v16H3zM3 9h18M10 9v11',
+  edit: 'M3 6h9m4 0h5M3 18h5m4 0h9M3 12h3m4 0h11M14 4a2 2 0 1 1 0 4 2 2 0 0 1 0-4M8 10a2 2 0 1 1 0 4 2 2 0 0 1 0-4M10 16a2 2 0 1 1 0 4 2 2 0 0 1 0-4',
+  sun: 'M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4.2 4.2l1.5 1.5m12.6 12.6 1.5 1.5m0-15.6-1.5 1.5M5.7 18.3l-1.5 1.5',
+  moon: 'M20.8 13.6A9 9 0 0 1 10.4 3.2a9 9 0 1 0 10.4 10.4Z',
+  link: 'M9 15l6-6m-5 4a4 4 0 0 1 .7-4.8l4.1-4.1a4 4 0 0 1 5.7 5.7l-3 3M14 11a4 4 0 0 1-.7 4.8l-4.1 4.1a4 4 0 0 1-5.7-5.7l3-3',
+  check: 'm4 13 5 5L20 6',
+  pin: 'M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+  download: 'M12 2v13m-5-5 5 5 5-5M4 16v4h16v-4',
+};
+interface Props { name: keyof typeof paths | 'linkedin'; size?: number; }
+const { name, size = 18 } = Astro.props;
+---
+<svg width={size} height={size} viewBox="0 0 24 24" class:list={['icon',name]} aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+  {name === 'linkedin' ? <path fill="currentColor" stroke="none" d="M3.6 1.5h16.8q2.1 0 2.1 2.1v16.8q0 2.1-2.1 2.1H3.6q-2.1 0-2.1-2.1V3.6q0-2.1 2.1-2.1ZM5 9v10h3V9Zm1.5-4.8a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9v10h3v-5.1c0-1.4.5-2.4 1.8-2.4 1.4 0 1.6 1.1 1.6 2.4V19h3.1v-5.9c0-2.7-.7-4.4-3.5-4.4-1.6 0-2.6.9-3.1 1.7V9Z" fill-rule="evenodd"/> : <path d={paths[name]}/>}
+</svg>
