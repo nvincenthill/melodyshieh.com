@@ -278,7 +278,17 @@ async function checkBayMotion(page,base,output) {
 }
 
 async function checkApproach(page,width,output) {
-  if (width === 390) await page.goto(new URL('?mode=dark',page.url()).href);
+  // Direct navigation focuses the fragment before the first paint. It must
+  // land immediately, even though the About link below animates the trip.
+  const mode = width === 390 ? 'dark' : 'light';
+  await page.goto(new URL('?mode='+mode+'&preview=open#aboutme',page.url()).href);
+  const landed = await page.evaluate(async()=>{
+    await document.fonts.ready;
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+    return getComputedStyle(document.documentElement).scrollBehavior === 'auto' &&
+      Math.abs(document.querySelector('#aboutme').getBoundingClientRect().top)<2;
+  });
+  assert.ok(landed,'Opening #aboutme directly should skip smooth scrolling');
   const sample = async (progress) => page.evaluate(async progress=>{
     await document.fonts.ready;
     const scene = document.querySelector('.panorama');

@@ -29,8 +29,9 @@ summary::-webkit-details-marker {display:none}
 .shell {width:min(var(--width),84%);margin-inline:auto}
 .eyebrow {font:560 .96rem/1.45 var(--body);color:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
-  /* Land directly on deep links. Animate navigation within a loaded page. */
-  html:focus-within {scroll-behavior:smooth}
+  /* A fragment target can receive focus before first paint. Only a focused
+     link should initiate smooth scrolling, never the destination itself. */
+  html:has(a:focus) {scroll-behavior:smooth}
   a,button,summary,.icon,.project {transition:transform .2s}
   a:hover .arrow {transform:translate(2px,-2px)}
 }
