@@ -178,18 +178,25 @@ async function checkBayMotion(page,base,output) {
       await frame();
       toggle.click();
       await frame();
-      const animations = scene.getAnimations({subtree:true});
+      // getAnimations() only includes transitions still running at this instant.
+      // Check the applied property and a positive duration on each moving part.
+      const transition = selector => {
+        const style = getComputedStyle(scene.querySelector(selector));
+        return parseFloat(style.transitionDuration) > 0 ? style.transitionProperty : 'none';
+      };
+      const properties = ['.bay-dusk','.bay-sun','.bay-moon'].map(transition);
+      const animations = document.getAnimations().filter(a=>scene.contains(a.effect.target));
       animations.forEach(animation=>animation.pause());
       await Promise.all(animations.map(animation=>animation.ready));
       return {
         start, mode:document.documentElement.dataset.mode,
         reduced:matchMedia('(prefers-reduced-motion: reduce)').matches,
-        properties:[...new Set(animations.map(a=>a.transitionProperty))].sort(),
+        properties,
       };
     });
     assert.deepEqual(result, {
       start:mode === 'light' ? '0' : '1', mode:mode === 'light' ? 'dark' : 'light',
-      reduced:false, properties:['opacity','transform'],
+      reduced:false, properties:['opacity','transform','transform'],
     }, direction+' must animate from a rendered '+mode+' scene');
     for(const time of [0,320,540,720,1200]) {
       await page.evaluate(async time=>{
@@ -199,7 +206,9 @@ async function checkBayMotion(page,base,output) {
       },time);
       await page.screenshot({path:output+'/'+direction+'-'+time+'.jpg',quality:90});
     }
-    await page.evaluate(()=>document.querySelector('.bay-scene').getAnimations({subtree:true}).forEach(a=>a.finish()));
+    await page.evaluate(()=>document.getAnimations().forEach(a=>a.finish()));
+    const end = await page.$eval('.bay-dusk', el=>getComputedStyle(el).opacity);
+    assert.equal(end,mode === 'light' ? '1' : '0',direction+' must reach the opposite scene');
   }
   for(const width of [390,1440]){
     await page.setViewport({width,height:width===390?844:900,deviceScaleFactor:width===390?2:1});
