@@ -39,11 +39,15 @@ Inspect `.audit/scores.json` for the results of the current run and open the mat
 
 Run `npm run audit` to repeat the browser and Lighthouse checks on the existing build. Use the npm scripts for builds and releases. The underlying Astro compiler only renders the static files.
 
+### Netlify
+
+The source branch uses `netlify.toml` to select Node 24, run `npm run build`, and publish only `dist/`. On a clean Netlify worker, verification installs the Chrome headless shell version pinned by Puppeteer if Chrome is missing. The same Lighthouse requirements apply to local and hosted builds.
+
 ### Client preview
 
-After a successful build, run `node scripts/demo.mjs` to stage the GitHub Pages files under `.audit/bay-light/melodyshieh.com/`. Only those static files belong on `client-demo`. The script rewrites asset paths and adds a noindex directive. The former `/melodyshieh.com/designs/` gallery link redirects to the selected homepage. These changes are confined to the demo.
+Run `npm run stage:demo` to rebuild, verify and stage the `client-demo` branch under `.audit/bay-light/melodyshieh.com/`. This static branch serves two hosts. Netlify publishes the unmodified site from `build/`. GitHub Pages publishes the branch root under `/melodyshieh.com/` with rewritten URLs and a noindex directive. The former `/melodyshieh.com/designs/` link redirects to the selected homepage.
 
-### Amazon S3
+### Legacy Amazon S3 deployment
 
 `npm run deploy -- --dry-run` rebuilds, runs the complete gate and lists the intended uploads without contacting S3.
 

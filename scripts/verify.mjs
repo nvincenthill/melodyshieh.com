@@ -2,13 +2,14 @@ import { review } from './review.mjs';
 import { smoke } from './smoke.mjs';
 import { dev, preview } from 'astro';
 import { categories, assertPerfectReport } from './lighthouse.mjs';
-import puppeteer from 'puppeteer-core';
+import puppeteer, { PUPPETEER_REVISIONS } from 'puppeteer-core';
+import { Browser, install } from '@puppeteer/browsers';
 import lighthouse from 'lighthouse';
 import desktop from 'lighthouse/core/config/desktop-config.js';
 import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 
-const chrome = [
+let chrome = [
   process.env.CHROME_PATH,
   '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
   '/Applications/Google Chrome 2.app/Contents/MacOS/Google Chrome',
@@ -16,6 +17,14 @@ const chrome = [
   '/usr/bin/chromium',
   '/usr/bin/chromium-browser',
 ].find(path => path && existsSync(path));
+const netlify = process.env.NETLIFY === 'true';
+if (netlify && !chrome) {
+  const browser = Browser.CHROMEHEADLESSSHELL;
+  const installed = await install({
+    browser, buildId: PUPPETEER_REVISIONS[browser], cacheDir: '.audit/browsers',
+  });
+  chrome = installed.executablePath;
+}
 const options = { server: { host: '127.0.0.1', port: 0 }, logLevel: 'error' };
 const output = '.audit';
 const summary = [];
@@ -66,7 +75,9 @@ await writeFile(output+'/scores.json', '[]\n');
 const browser = await puppeteer.launch({
   ...(chrome ? {executablePath:chrome} : {channel:'chrome'}),
   headless:true,
-  args:['--no-first-run', '--disable-background-networking'],
+  args:['--no-first-run', '--disable-background-networking',
+    // The isolated Netlify Linux builder doesn't provide a Chrome sandbox.
+    ...(netlify && process.platform === 'linux' ? ['--no-sandbox', '--disable-dev-shm-usage'] : [])],
 });
 try {
   console.log('Testing ' + await browser.version());

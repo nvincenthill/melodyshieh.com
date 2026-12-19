@@ -1,9 +1,18 @@
-// Stage a standalone GitHub Pages preview, leaving the production build unchanged.
+// Netlify serves build/ at the domain root. GitHub Pages serves the branch
+// root at a repository subpath and needs separate links and robots metadata.
 import { cp, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { categories } from './lighthouse.mjs';
+
+const reports = JSON.parse(await readFile('.audit/scores.json', 'utf8'));
+if (reports.length !== 14 || reports.some(r => categories.some(key => r.scores[key] !== 100))) {
+  throw new Error('Run npm run build successfully before staging the release.');
+}
 
 const base = '/melodyshieh.com/';
 const root = '.audit/bay-light'+base;
 await mkdir(root+'designs',{recursive:true});
+await cp('dist',root+'build',{recursive:true});
+await writeFile(root+'netlify.toml', '[build]\n  publish = "build"\n\n[build.environment]\n  NODE_VERSION = "24"\n');
 await cp('dist',root,{recursive:true});
 await writeFile(root+'.nojekyll','');
 const robots = '<meta name="robots" content="noindex,nofollow">';
