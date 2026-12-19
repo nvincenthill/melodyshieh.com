@@ -1,0 +1,106 @@
+---
+import { roles, projects, recommendations, linkedin, email, resume } from '../data/profile';
+import Icon from './Icon.astro';
+---
+<section class="shell section about" id="aboutme" aria-labelledby="about-title">
+  <h2 id="about-title">About me</h2>
+  <picture class="about-photo">
+    <source media="(max-width: 760px)" srcset={[420,660,860,1100].map(w=>`/images/melody-wide-${w}.avif ${w}w`).join(', ')} sizes="88vw" />
+    <img alt="Melody Shieh among cholla cacti at sunset" width="1100" height="1467" fetchpriority="high" decoding="async"
+      src="/images/melody-600.avif" srcset={[420,480,600,660,860,1100].map(w=>`/images/melody-${w}.avif ${w}w`).join(', ')}
+      sizes="(max-width: 760px) 88vw, (max-width: 1000px) 32vw, (max-width: 1476px) 30vw, 446px" />
+  </picture>
+  <div class="bio">
+    <p>Strategic GTM and Operations leader with experience driving revenue growth, scaling go-to-market teams, and translating business strategy into operational execution.</p>
+    <p>Trusted partner to executive leadership, with expertise in revenue planning, sales productivity, forecasting, organizational design, and cross-functional transformation. Proven ability to build scalable operating models, lead high-impact initiatives, and deliver measurable business outcomes in dynamic technology environments.</p>
+    <p>Thoughtful team leader and coach who prioritizes her team’s success.</p>
+  </div>
+</section>
+<section class="shell section experience" id="experience" aria-labelledby="career-title">
+  <div><h2 id="career-title">Experience</h2>
+  <a href={resume} class="text-link" download="Melody Shieh Resume.pdf">Download résumé <Icon name="download" size={16}/></a></div>
+  <div class="roles">
+    {roles.map(role=>
+      <details>
+        <summary>
+          <span><b>{role.company}</b><span>{role.title}</span></span><span class="dates">{role.dates}</span>
+          <Icon name="plus" size={20}/>
+        </summary>
+        <p>{role.detail}</p>
+      </details>
+    )}
+  </div>
+</section>
+<section class="focus leadership" aria-labelledby="leadership-title">
+  <div class="shell">
+    <h2 id="leadership-title">Developing analysts</h2>
+    <p>I’ve managed ten analysts, standardized performance reviews, and promoted five people on my teams.</p>
+  </div>
+</section>
+<section class="shell section quotes" id="recommendations" aria-labelledby="quotes-title">
+  <div>
+
+    <h2 id="quotes-title">In their words</h2>
+    <div class="quote-nav" hidden>
+      <button type="button" aria-label="Previous recommendation"><Icon name="back" size={22}/></button>
+      <span class="position"></span>
+      <button type="button" aria-label="Next recommendation"><Icon name="next" size={22}/></button>
+    </div>
+  </div>
+  <div class="slides" aria-live="polite">
+    {recommendations.map(rec=>
+      <figure>
+        <blockquote>“{rec.excerpt}”</blockquote>
+        <figcaption><b>{rec.name}</b><span>{rec.title}</span></figcaption>
+        {rec.quote && <details>
+          <summary><span class="expand">Full recommendation</span><span class="collapse">Show less</span><Icon name="down" size={16}/></summary>
+          <p class="attribution">{rec.relationship} · {rec.date}</p>
+          <p>“{rec.quote}”</p>
+        </details>}
+      </figure>
+    )}
+  </div>
+</section>
+<section class="work" id="portfolio" aria-labelledby="work-title">
+  <div class="shell">
+    <h2 id="work-title">Work samples</h2>
+    <div class="projects">
+      {projects.map(({title,category,detail,file},index)=>
+        <a href={`/assets/pdf/${encodeURIComponent(file)}`} class="project" target="_blank" rel="noopener">
+          <span class="project-label"><span>0{index+1} &nbsp; / &nbsp; {category}</span><span>PDF <Icon name="arrow" size={15}/></span></span>
+          <h3>{title}</h3><p>{detail}</p>
+        </a>
+      )}
+    </div>
+  </div>
+</section>
+<footer id="contact">
+  <div class="shell">
+    <p class="eyebrow">Get in touch</p>
+    <h2><a href={`mailto:${email}`}>{email} <Icon name="arrow" size={40}/></a></h2>
+    <div class="bottom">
+      <span>© {new Date().getFullYear()} Melody Shieh</span>
+      <a href={linkedin}>LinkedIn <Icon name="arrow" size={15}/></a>
+      <a href={resume} target="_blank" rel="noopener">Résumé <Icon name="arrow" size={15}/></a>
+      <a href="#home" aria-label="Back to top"><Icon name="up" size={20}/></a>
+    </div>
+  </div>
+</footer>
+<script>
+  const figures = Array.from(document.querySelectorAll<HTMLElement>('.slides figure'));
+  const nav = document.querySelector<HTMLElement>('.quote-nav')!;
+  const [prev,next] = nav.querySelectorAll('button');
+  let index = 0;
+  function move(by:number) {
+    index = (index + by + figures.length) % figures.length;
+    figures.forEach((figure, i) => {
+      figure.hidden = index !== i;
+      figure.querySelector('details')?.removeAttribute('open');
+    });
+    nav.querySelector('.position')!.textContent = (index+1) + ' / ' + figures.length;
+  }
+  nav.hidden = false;
+  move(0);
+  prev.onclick = () => move(-1);
+  next.onclick = () => move(1);
+</script>

@@ -1,4 +1,12 @@
 index-demo.html
-/node_modules
+/node_modules/
+/dist/
+/.astro/
+/.audit/
 aws-keys.json
 .DS_Store
+.env
+.env.*
+/review/
+
+/.taste-skill/

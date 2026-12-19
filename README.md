@@ -1,29 +1,50 @@
-# Portfolio
+# Melody Shieh
 
-This is a personal billboard site to for Melody Shieh to display her projects and provide contact information and resume to her potential clients and employers.
+This static Astro portfolio uses Bay Light, Public Sans and the Apricot palette. Both pages follow the visitor’s system color scheme on first load. The sun and moon button in the main navigation switches modes and carries the choice between pages. The only visual override is `?mode=light` or `?mode=dark`. Old design review URLs open the approved portfolio.
 
-## Deployment
+## Review the site
 
-Deployed with AWS S3 static website hosting
+Open `review/Melody-Shieh.html` after a build. The single file includes the contact page, font, portrait, résumé and four work samples. It works offline. LinkedIn and email still open their usual destinations.
 
-## Built With
+## Development
 
-- [HTML5UP](https://html5up.net/) - The design framework used
+Use Node 24 or later, npm, and a local Chrome installation. Set `CHROME_PATH` to the browser executable if automatic discovery fails.
 
-## Contributing
+```sh
+npm ci
+npm run dev
+```
 
-Submit a pull request.
+- Edit the career history, work samples, and quotes in `src/data/profile.ts`. The contact address follows the supplied résumé.
+- The opening section and navigation live in `src/components/Hero.astro`. The bridge is drawn in `src/components/Bay.astro` with the day and night colors in `src/styles/bay.css`.
+- Edit the Apricot palette in `src/styles/base.css` and the Public Sans settings in `src/styles/typography.css`. The figures are in `src/pages/index.astro`, and the bio is in `src/components/Story.astro`.
+- The résumé and project PDFs keep their original public paths under `public/assets/pdf/`. The responsive portrait files and social image are in `public/images/`.
+- Public Sans is served locally from Fontsource. License text is in `public/font-licenses.txt`.
 
-## Versioning
+## Build and release
 
-I use [Git](https://git-scm.com/) for versioning.
+```sh
+npm run build
+npm run preview
+```
 
-## Authors
+Both `npm run build` and `npm test` run the scoring tests, type-check the project, render a fresh `dist/`, and run the browser and Lighthouse checks. Browser tests cover both themes, seven viewport widths, old review links, enlarged text, contact and mobile navigation, the five PDFs, full recommendations and the offline review copy.
 
-- **Nicholas Vincent-Hill** - [nvincenthill](https://github.com/nvincenthill)
+All 14 Lighthouse reports must individually score **100 in performance, accessibility, best practices and SEO**. A lower or missing score, a redirect away from the tested URL or an audit error stops the build with a nonzero exit status. The checks use a fresh Chrome page per run, with no retries or averaging.
 
-## License
+- Eight reports cover the built home and contact pages in light and dark mode using the standard mobile and desktop presets.
+- Six reports cover the original Bay Light review URL ending in `#aboutme`. The checks run on both the Astro development server and the compiled site using mobile, desktop and a 1440 × 1209 desktop viewport. Both servers use temporary loopback ports.
 
-This project is licensed under the Creative Commons - see the [LICENSE.txt](LICENSE.txt) file for details.
+Inspect `.audit/scores.json` for the results of the current run and open the matching HTML report in `.audit/` for diagnostics. A failing score also saves the raw Lighthouse JSON. Local measurements can vary with machine load, Chrome version and serving conditions.
 
-I make a concerted effort to use only unlicensed content - If I have included your work submit a pull request and I will remove it.
+Run `npm run audit` to repeat the browser and Lighthouse checks on the existing build. Use the npm scripts for builds and releases. The underlying Astro compiler only renders the static files.
+
+### Client preview
+
+After a successful build, run `node scripts/demo.mjs` to stage the GitHub Pages files under `.audit/bay-light/melodyshieh.com/`. Only those static files belong on `client-demo`. The script rewrites asset paths and adds a noindex directive. The former `/melodyshieh.com/designs/` gallery link redirects to the selected homepage. These changes are confined to the demo.
+
+### Amazon S3
+
+`npm run deploy -- --dry-run` rebuilds, runs the complete gate and lists the intended uploads without contacting S3.
+
+`npm run deploy` requires the AWS CLI with credentials authorized for the existing melodyshieh.com bucket in us-west-1. It rebuilds and reruns all checks before uploading anything. It copies only the contents of `dist/`, publishes index.html last, and leaves unrelated S3 objects in place. The review bundle and audit files stay local. Credentials belong in the standard AWS CLI configuration, outside this repository.

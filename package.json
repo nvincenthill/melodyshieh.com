@@ -1,24 +1,30 @@
 {
-  "name": "melody-shieh-2.0",
-  "version": "1.0.0",
-  "description": "a personal site for melody shieh",
-  "main": "index.js",
+  "name": "melodyshieh.com",
+  "type": "module",
+  "private": true,
+  "version": "3.0.0",
+  "engines": {
+    "node": ">=24.0.0"
+  },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
-    "deploy": "grunt deploy"
+    "dev": "astro dev",
+    "check": "astro check",
+    "build": "node --test scripts/lighthouse.test.mjs && astro check && astro build && node scripts/verify.mjs",
+    "preview": "astro preview",
+    "test": "npm run build",
+    "audit": "node scripts/verify.mjs",
+    "deploy": "node scripts/deploy.mjs"
   },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/nvincenthill/melody-shieh-2.0.git"
-  },
-  "author": "Nicholas Vincent-Hill",
-  "license": "ISC",
-  "bugs": {
-    "url": "https://github.com/nvincenthill/melody-shieh-2.0/issues"
-  },
-  "homepage": "https://github.com/nvincenthill/melody-shieh-2.0#readme",
   "dependencies": {
-    "grunt": "^1.0.3",
-    "grunt-aws-s3": "^2.0.0"
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "astro": "7.4.5"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "compression": "1.8.2",
+    "lighthouse": "13.6.0",
+    "puppeteer-core": "25.17.0",
+    "sharp": "0.35.5",
+    "typescript": "5.9.3"
   }
 }

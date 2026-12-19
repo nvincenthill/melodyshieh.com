@@ -1,0 +1,89 @@
+---
+import Icon from './Icon.astro';
+import Bay from './Bay.astro';
+import { linkedin, resume } from '../data/profile';
+const home = Astro.url.pathname === '/' ? '' : '/';
+---
+<div class:list={["cover", { "is-contact": home }]} id="home">
+  <header class="shell">
+    <a class="brand" href={home + '#home'} aria-label="MS — Melody Shieh home">
+      <span>MS</span>
+    </a>
+    <nav aria-label="Main" id="navigation">
+      <a href={home + '#aboutme'}>About</a>
+      <a href={home + '#experience'}>Experience</a>
+      <a href={home + '#recommendations'}>Recommendations</a>
+      <a href={home + '#portfolio'}>Work samples</a>
+    </nav>
+    <div class="header-actions">
+      <button id="night" type="button" aria-label="Dark mode" title="Toggle dark mode"><Icon name="moon"/><Icon name="sun"/></button>
+      {home
+        ? <a class="contact" href="/"><Icon name="back" size={16}/> Back home</a>
+        : <a class="contact ts-button" href="/contact/">Get in touch <Icon name="arrow" size={16}/></a>}
+      <button id="menu" type="button" aria-label="Menu" aria-controls="navigation" aria-expanded="false"><Icon name="menu" size={22}/><Icon name="close" size={22}/></button>
+    </div>
+  </header>
+  <div class="hero shell">
+    <slot>
+      <div class="intro">
+        <h1>Melody <em>Shieh</em></h1>
+        <p class="role">Sales Strategy &amp; Operations</p>
+      </div>
+      <div class="statement">
+        <p class="current">Senior Manager at <strong>Salesforce</strong></p>
+        <div class="links">
+          <a class="primary ts-button" href={resume} target="_blank" rel="noopener">View résumé <Icon name="arrow" size={17}/></a>
+          <a class="secondary" href={linkedin} target="_blank" rel="noopener"><Icon name="linkedin" size={19}/>LinkedIn</a>
+        </div>
+      </div>
+      <Bay />
+      <div class="place">San Francisco Bay Area</div>
+    </slot>
+  </div>
+</div>
+<script>
+  const menu = document.querySelector<HTMLButtonElement>('#menu')!;
+  const header = document.querySelector('header')!;
+  const night = header.querySelector<HTMLButtonElement>('#night')!;
+  const pageLinks = header.querySelectorAll<HTMLAnchorElement>('a[href^="/"]');
+  const theme = document.documentElement.dataset;
+  const offline = location.protocol === 'file:';
+  function syncTheme() {
+    const dark = theme.mode === 'dark';
+    night.setAttribute('aria-pressed',String(dark));
+    night.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+    if (offline) return;
+    const mode = new URLSearchParams(location.search).get('mode');
+    if (mode === 'dark' || mode === 'light') {
+      for (const link of pageLinks) link.search = '?mode='+mode;
+    }
+  }
+  night.onclick = () => {
+    theme.mode = theme.mode === 'dark' ? 'light' : 'dark';
+    if (!offline) {
+      const url = new URL(location.href);
+      url.searchParams.set('mode',theme.mode);
+      history.replaceState(null,'',url);
+    }
+    syncTheme();
+  };
+  syncTheme();
+
+  const setOpen = (open:boolean) => {
+    menu.setAttribute('aria-expanded', String(open));
+    header.classList.toggle('open', open);
+  };
+  menu.onclick = event => {
+    const open = !header.classList.contains('open');
+    setOpen(open);
+    if (open && event.detail === 0) header.querySelector<HTMLAnchorElement>('nav a')!.focus();
+  };
+  document.addEventListener('click', (e) => { if (!menu.contains(e.target as Node)) setOpen(false); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && header.classList.contains('open')) {
+      setOpen(false);
+      menu.focus();
+    }
+  });
+  header.addEventListener('focusout', e => { if (!header.contains(e.relatedTarget as Node)) setOpen(false); });
+</script>

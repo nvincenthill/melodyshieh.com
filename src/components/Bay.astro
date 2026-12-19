@@ -1,0 +1,107 @@
+---
+// Clip three sets of suspenders to the curve. The spacing widens toward
+// the foreground without storing a separate path for every vertical line.
+const cable = 'M-80 312Q188 316 456 158Q708.5 400 961 31Q1305.5 341 1650 194';
+const stars = [[76,96],[138,63],[242,148],[290,44],[457,75],[516,35],[562,150],[594,78],[650,46],[889,64],[910,135],[1047,95],[1110,51],[1178,101],[1311,40],[1355,89],[1446,49],[1518,106]];
+---
+<svg class="bay-scene" data-drawn role="img" aria-label="The Golden Gate Bridge over San Francisco Bay, with sailboats and the city in the distance" viewBox="0 0 1600 470" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    {['day','night'].map(phase=>
+      <g class={`bay-${phase}`}>
+        <linearGradient id={`bay-sky-${phase}`} x2="0" y2="1">
+          <stop stop-color="var(--sky-edge)"/><stop offset=".56" stop-color="var(--haze)"/><stop offset="1" stop-color="var(--sunset)"/>
+        </linearGradient>
+        <linearGradient id={`bay-tide-${phase}`} x2=".2" y2="1">
+          <stop stop-color="var(--mist)"/><stop offset="1" stop-color="var(--water)"/>
+        </linearGradient>
+      </g>
+    )}
+    <radialGradient id="bay-moonlight">
+      <stop offset=".58" stop-color="#ffdeb6" stop-opacity=".17"/><stop offset="1" stop-color="#ffdeb6" stop-opacity="0"/>
+    </radialGradient>
+    <path id="bay-star" d="M0-7Q1-1 5 0Q1 1 0 7Q-1 1-5 0Q-1-1 0-7Z"/>
+    <g id="bay-pier">
+      <path d="M-5 335H83L91 369H-13Z" fill="var(--shadow)"/>
+      <path d="M-5 336H60L56 366H-12Z" fill="var(--stone)"/>
+      <path d="M0 12H13V8H18V34H61V8H66V12H78L83 339H60V289H18V339H-4ZM18 46V83H60V46ZM18 96V137H60V96ZM18 150V198H60V150ZM18 210V266H60V210Z" fill-rule="evenodd" fill="var(--steel)"/>
+      <path fill="var(--rust)" d="M2 12H9L7 339H-4ZM64 12H70L71 339H60ZM17 35H60V43H17ZM17 84H60V91H17ZM17 138H60V145H17ZM17 199H60V206H17ZM17 267H60V275H17Z"/>
+      <path d="M2 13L-3 338M64 13L61 338M17 35H60M17 84H60M17 138H60M17 199H60" stroke="var(--rim)" stroke-width="2" fill="none"/>
+      <path d="M10 12L8 339M72 12L75 339" stroke="var(--shadow)" stroke-width="2" opacity=".55"/>
+      <g fill="var(--lamps)"><circle cx="8" cy="11" r="3"/><circle cx="70" cy="11" r="3"/></g>
+    </g>
+    <g id="bay-sail">
+      <path d="M-28 0H25L16 6H-21Z" fill="var(--shadow)"/>
+      <path d="M1-6V-64L-23-6Z" fill="#fff7d6"/><path d="M5-55Q27-29 22-6H5Z" fill="#ffe5b9"/>
+      <path d="M-39 10H30M-13 16H22" stroke="var(--foam)" stroke-width="2"/>
+    </g>
+    <path id="bay-cable" d={cable}/>
+    <clipPath id="bay-span"><path d={cable+'L1650 248L-80 324Z'}/></clipPath>
+    <path id="bay-pine" d="M-2 0V-12L-11-10L-5-22H-9L-3-35L-6-34L0-54L7-32L4-34L10-20L6-21L13-10L3-12V0Z"/>
+    <g id="bay-shore">
+      <g fill="var(--foam)" opacity=".66">
+        <path d="M0 125L364 123L403 129L205 131L168 138H0ZM505 206L635 202L673 207L582 209ZM786 159L886 152L955 155L862 158ZM1095 123L1356 113L1402 108L1600 109V127Z"/>
+        <path d="M589 225L799 223L766 228L625 230ZM105 176L303 172L255 180ZM1165 145L1370 143L1334 148Z"/>
+      </g>
+      <path fill="var(--mist)" d="M0 213L120 237L291 225L357 254L480 234L579 249L696 232L841 269L1098 209L1370 195L1600 231V357H0Z"/>
+      <path fill="var(--stone)" opacity=".57" d="M0 282L102 252L227 269L396 285L572 268L710 295L824 294L945 260L1076 275L1242 228L1403 235L1600 192V352H0Z"/>
+      <path fill="var(--stone)" d="M0 267H120V240H134V269H153L162 186L171 278H180V246H196V251H212V226H228V265H244V245H259V280H267Q270 203 277 203Q285 203 287 284H305V267H324V292H358V284H370V296L450 323L560 314L637 325L720 343H0Z"/>
+      <path fill="var(--water)" d="M0 264Q84 259 159 287L225 284L302 315L498 338H0ZM885 334L968 307L1146 280L1272 214L1412 213L1513 157L1600 164V344Z"/>
+      <path fill="var(--tide)" d="M0 340H1600V470H0Z"/>
+      <path d="M0 346H1041M625 353H884M690 359H833M670 368H795M724 377H861M650 390H805M707 404H779M695 420H828M733 438H765" fill="none" stroke="var(--foam)" stroke-width="3" opacity=".72"/>
+      <path d="M0 402L488 373L253 398L392 397L919 374L461 410L0 439ZM0 449L580 413L316 444L1122 403L1031 470H0Z" opacity=".4" fill="var(--water)"/>
+      <path d="M0 463L208 438L123 459L664 429L475 462L901 434L823 470H0ZM933 373L1058 362L1600 351V470H945L858 451L1165 412L958 416L1120 378Z" fill="var(--deep)"/>
+      <g fill="none" stroke="var(--steel)">
+        <use href="#bay-cable" transform="translate(3 0) scale(1.059 1)" stroke-width="3"/>
+        <g clip-path="url(#bay-span)" stroke-width="340">
+          <path d="M0 165H456" stroke-dasharray="1.4 14.4"/>
+          <path d="M456 165H961" stroke-dasharray="1.4 17.3"/>
+          <path d="M961 165H1600" stroke-dasharray="1.4 26.2"/>
+        </g>
+        <use href="#bay-cable" stroke="var(--rust)" stroke-width="5"/>
+      </g>
+      <use href="#bay-pier" transform="translate(454 143) scale(.55)"/>
+      <use href="#bay-pier" transform="translate(953 0)"/>
+      <path fill="var(--steel)" d="M0 317L1600 244V273L0 329Z"/>
+      <path fill="var(--rust)" d="M0 317L1600 244V253L0 321Z"/>
+      <path fill="none" stroke="var(--rim)" stroke-width="2" d="M0 317L1600 244"/>
+      <path fill="none" stroke="var(--lamps)" stroke-dasharray="2 13" stroke-width="3" d="M0 318L1600 245"/>
+      <path fill="var(--deep)" d="M0 287L127 322L197 352L362 368H0ZM1073 351L1151 335L1225 287L1356 255L1403 209L1538 179L1600 129V394Z"/>
+      <path fill="var(--stone)" d="M1173 334L1336 266L1300 299L1258 306L1309 307L1222 321Z"/>
+      <path fill="var(--shadow)" d="M0 312L75 330L115 357L218 374L0 386ZM916 470L1076 440L1195 391L1260 383L1345 332L1415 311L1558 229L1600 224V470Z"/>
+      <g fill="var(--shadow)">
+        {[1290,1310,1332,1346,1373,1411,1428,1456,1481,1510,1525,1545,1572,1598].map((x,i)=>
+          <use href="#bay-pine" transform={`translate(${x} ${372-(x-1290)*.46}) scale(${.55+(i*7%5)*.22})`}/>)}
+      </g>
+      <use href="#bay-sail" transform="translate(617 405) scale(1.13)"/>
+      <use href="#bay-sail" transform="translate(839 364) scale(.42)"/>
+      <use href="#bay-sail" transform="translate(310 398) scale(.6)"/>
+    </g>
+  </defs>
+  <!-- Both skies use the same shoreline, so the hills mask each moving disc. -->
+  <g class="bay-day">
+    <path fill="url(#bay-sky-day)" d="M0 0H1600V363H0Z"/>
+    <circle class="bay-sun" cx="750" cy="197" r="117" fill="#ffad52"/>
+    <use href="#bay-shore"/>
+    <path d="M332 91Q350 89 361 102Q369 84 388 81M403 110Q414 108 422 116Q427 106 438 104M1213 60Q1234 58 1243 70Q1251 56 1269 54" stroke="var(--shadow)" stroke-width="3" fill="none"/>
+  </g>
+  <g class="bay-night bay-dusk">
+    <path fill="url(#bay-sky-night)" d="M0 0H1600V363H0Z"/>
+    <g class="bay-stars" fill="#ffedce">
+      <path d={stars.map(([x,y])=>`M${x} ${y}h.1`).join('')} stroke="#ffedce" stroke-width="3" stroke-linecap="round" opacity=".72"/>
+      <use href="#bay-star" x="360" y="96"/><use href="#bay-star" x="620" y="121"/>
+      <use href="#bay-star" x="867" y="89"/><use href="#bay-star" x="1240" y="72"/>
+    </g>
+    <g class="bay-moon">
+      <circle cx="760" cy="137" r="137" fill="url(#bay-moonlight)"/>
+      <circle cx="760" cy="137" r="87" fill="#fff4ce"/>
+      <path d="M734 54A87 87 0 1 0 836 179A90 90 0 0 1 734 54" fill="#f7dba6" opacity=".56"/>
+      <g fill="#c99164" opacity=".14">
+        <circle cx="788" cy="101" r="15"/><circle cx="805" cy="126" r="7"/>
+        <circle cx="728" cy="157" r="12"/><circle cx="746" cy="176" r="6"/>
+      </g>
+    </g>
+    <use href="#bay-shore"/>
+    <path class="bay-reflection" fill="none" stroke="#ffdfab" stroke-linecap="round"
+      d="M727 348H783M748 355H804M720 362H757M735 370H792M759 381H804M694 389H759M727 402H774M755 416H790M735 431H751"/>
+  </g>
+</svg>

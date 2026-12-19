@@ -1,0 +1,35 @@
+---
+import Site from '../layouts/Site.astro';
+import Hero from '../components/Hero.astro';
+import Icon from '../components/Icon.astro';
+import { email, linkedin } from '../data/profile';
+import '../styles/contact.css';
+---
+<Site
+  title="Contact Melody Shieh"
+  description="Get in touch with Melody Shieh by email or connect with her on LinkedIn."
+>
+  <Hero>
+    <div class="intro">
+      <p class="role">Melody Shieh</p>
+      <h1>Contact <em>me</em></h1>
+    </div>
+    <address class="statement" id="contact">
+      <a href={`mailto:${email}`}>
+        <Icon name="email" size={23}/>
+        <span><small>Email</small>{email}</span>
+        <Icon name="arrow" size={20}/>
+      </a>
+      <a href={linkedin} target="_blank" rel="noopener">
+        <Icon name="linkedin" size={23}/>
+        <span><small>LinkedIn</small>Melody Shieh</span>
+        <Icon name="arrow" size={20}/>
+      </a>
+    </address>
+    <figure class="portrait">
+      <img class="desert" alt="Melody Shieh among cholla cacti at sunset" width="1100" height="1467" fetchpriority="high" decoding="async"
+          src="/images/melody-860.avif" srcset={[420,480,600,660,860,1100,1600].map(w=>`/images/melody-${w}.avif ${w}w`).join(', ')}
+          sizes="(max-width: 760px) 88vw, (max-width: 1440px) 38vw, 521px" />
+    </figure>
+  </Hero>
+</Site>
